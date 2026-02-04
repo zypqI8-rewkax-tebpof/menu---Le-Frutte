@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Le Frutte Bar — Menú Digital</title>
+  <link rel="icon" href="Logo.jpg" type="image/x-icon">
+  <meta name="description" content="Le Frutte Bar — Açaí, Smoothies, Toppings. Pedí por WhatsApp." />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;800&display=swap" rel="stylesheet" />
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+  <!-- Styles -->
+  <link rel="icon" href="img/favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" aria-label="Encabezado principal">
+    <div class="container header__inner">
+      <a class="brand" href="#menu" aria-label="Ir al menú">
+        <img src="Designer.png" alt="Le Frutte Bar" class="brand__logo" />
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <!-- Botón hamburguesa (mobile) -->
+        <button
+          class="nav__toggle"
+          type="button"
+          aria-label="Abrir menú"
+          aria-controls="navDrawer"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <!-- Links desktop -->
+        <ul class="nav__desktop" aria-label="Navegación desktop">
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#promos">Promos</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
+          <li><a href="#medios">Medios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li>
+            <a href="#" id="openCartBtn" class="nav__cta">
+              <i class="bi bi-cart-fill"></i> Carrito (<span id="cartCount">0</span>)
+            </a>
+          </li>
+        </ul>
+
+        <!-- Drawer lateral (mobile) -->
+        <aside id="navDrawer" class="drawer" aria-hidden="true">
+          <div class="drawer__head">
+            <div class="drawer__title">
+              <i class="bi bi-list"></i> Menú
+            </div>
+            <button class="drawer__close" type="button" aria-label="Cerrar menú">×</button>
+          </div>
+          <a class="drawer__link" href="#menu"><i class="bi bi-grid-1x2-fill"></i> Menú</a>
+          <a class="drawer__link" href="#promos"><i class="bi bi-tags-fill"></i> Promos</a>
+          <a class="drawer__link" href="#ubicacion"><i class="bi bi-geo-alt-fill"></i> Ubicación</a>
+          <a class="drawer__link" href="#medios"><i class="bi bi-credit-card-fill"></i> Medios</a>
+          <a class="drawer__link" href="#contacto"><i class="bi bi-chat-left-dots-fill"></i> Contacto</a>
+          <a class="drawer__cta" href="#" id="openCartBtnDrawer">
+            <i class="bi bi-cart-fill"></i> Abrir carrito (<span id="cartCountDrawer">0</span>)
+          </a>
+        </aside>
+
+        <!-- Backdrop -->
+        <div id="drawerBackdrop" class="backdrop" aria-hidden="true"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" role="banner">
+    <div class="container hero__inner">
+      <div class="hero__content reveal">
+        <h1 class="hero__title">
+          <span class="hero__titleTop">Le Frutte</span>
+          <span class="hero__titleBottom">Bar</span>
+        </h1>
+        <p class="hero__subtitle">Açaí · Smoothies · Toppings · Bebidas</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#menu">
+            <i class="bi bi-menu-button-wide-fill"></i> Ver menú
+          </a>
+          <a class="btn btn--ghost" href="#" id="openCartBtnHero">
+            <i class="bi bi-cart-fill"></i> Ver carrito
+          </a>
+          <a class="btn btn--ghost" href="#" id="igLinkHero" target="_blank" rel="noopener">
+            <i class="bi bi-instagram"></i> Instagram
+          </a>
+        </div>
+        <div class="hero__pills">
+          <span class="pill"><i class="bi bi-lightning-charge-fill"></i> Preparado al momento</span>
+          <span class="pill"><i class="bi bi-whatsapp"></i> Pedidos por WhatsApp</span>
+        </div>
+      </div>
+      <div class="hero__media reveal">
+        <img src="hero 2.png" alt="Açaí Le Frutte Bar" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Menú -->
+  <main id="menu" class="menu-section" aria-labelledby="menuTitle">
+    <div class="container">
+      <div class="menu__header">
+        <h2 id="menuTitle" class="section-title">Menú</h2>
+        <div class="menu__controls">
+          <div class="chips" role="tablist" aria-label="Filtrar por categorías">
+            <button class="chip chip--active" data-filter="all" role="tab" aria-selected="true">
+              <i class="bi bi-stars"></i> Todo
+            </button>
+            <button class="chip" data-filter="Açaí" role="tab">
+              <i class="bi bi-cup-hot-fill"></i> Açaí
+            </button>
+            <button class="chip" data-filter="Açaí Bowls" role="tab">
+              <i class="bi bi-bowl-hot-fill"></i> Bowls
+            </button>
+            <button class="chip" data-filter="Açaí Especiales" role="tab">
+              <i class="bi bi-gem"></i> Especiales
+            </button>
+            <button class="chip" data-filter="Batidos" role="tab">
+              <i class="bi bi-cup-straw"></i> Batidos
+            </button>
+            <button class="chip" data-filter="Otros" role="tab">
+              <i class="bi bi-grid-1x2-fill"></i> Otros
+            </button>
+            <button class="chip" data-filter="Cafetería" role="tab">
+              <i class="bi bi-cup-fill"></i> Cafetería
+            </button>
+          </div>
+
+          <div class="search" role="search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input id="searchInput" type="search" placeholder="Buscar: açaí, banana, granola..." aria-label="Buscar en el menú" />
+          </div>
+        </div>
+      </div>
+
+      <div id="menuGrid" class="grid reveal" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <!-- Promos -->
+  <section id="promos" class="promos-section">
+    <div class="container">
+      <h2 class="section-title">Promos</h2>
+      <div class="grid reveal">
+        <article class="promo-card">
+          <div class="promo-card__content">
+            <h3>Promo del día</h3>
+            <p class="muted">Actualizá esta sección con tus promos reales.</p>
+            <div class="promo-card__price">Consultar</div>
+          </div>
+        </article>
+        <article class="promo-card">
+          <div class="promo-card__content">
+            <h3>Combo Açaí</h3>
+            <p class="muted">Bowl + bebida</p>
+            <div class="promo-card__price">Consultar</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ubicación -->
+  <section id="ubicacion" class="location-section">
+    <div class="container">
+      <h2 class="section-title">Ubicación</h2>
+      <div class="location reveal">
+        <div class="location__map">
+          <iframe
+            title="Mapa — Le Frutte Bar"
+            src="https://www.google.com/maps?q=-25.2637,-57.5759&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="location__info">
+          <p class="muted">Encontranos y pedí por WhatsApp.</p>
+          <div class="location__actions">
+            <a class="btn btn--primary" href="#" id="mapsLink" target="_blank" rel="noopener">
+              <i class="bi bi-map"></i> Cómo llegar
+            </a>
+            <a class="btn btn--ghost" href="#contacto">
+              <i class="bi bi-chat-left-text"></i> Contacto
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Medios -->
+  <section id="medios" class="logos-section">
+    <div class="container">
+      <h2 class="section-title">Medios de pago & Apps</h2>
+      <p class="muted" style="margin-bottom:12px">Aceptamos varios medios. También podés escribirnos directo por WhatsApp.</p>
+      <h3 class="logos-title">Pagos</h3>
+      <div class="logos-grid reveal">
+        <div class="logo-item"><img src="Visa.png" alt="Visa" /></div>
+        <div class="logo-item"><img src="Mastercard.png" alt="Mastercard" /></div>
+        <div class="logo-item"><img src="Bancard check.png" alt="Bancard" /></div>
+        <div class="logo-item"><img src="QR.png" alt="QR" /></div>
+      </div>
+
+      <h3 class="logos-title">Contacto|Redes Sociales & Apps</h3>
+      <div class="logos-grid reveal">
+        <a class="logo-item" href="#" id="whatsDirect" aria-label="WhatsApp">
+          <img src="whatsapp.png" alt="WhatsApp" />
+        </a>
+        <a class="logo-item" href="https://www.instagram.com/lefruttebar/" id="igLink" target="_blank" rel="noopener" aria-label="Instagram">
+          <img src="logotipo-de-instagram.png" alt="Instagram" />
+        </a>
+        <a class="logo-item" href="https://www.pedidosya.com.py/restaurantes/asuncion/le-frutte-bar-abf452be-f645-4ba7-b59e-bf22278ee121-menu" id="igLink" target="_blank" rel="noopener" aria-label="Pedidos ya">
+          <img src="Pedidosya.png" alt="pedidosya" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="contact-section">
+    <div class="container reveal">
+      <h2 class="section-title">Contacto</h2>
+      <div class="contact">
+        <div class="contact__block">
+          <h3>Pedidos</h3>
+          <p><a class="link" id="whatsDirect2" href="#">WhatsApp <i class="bi bi-whatsapp"></i></a></p>
+        </div>
+        <div class="contact__block">
+          <h3>Horarios</h3>
+          <p>Martes a Domingo: 13:00–19:00 <i class="bi bi-smartwatch"></i></p>
+          <p class="muted">Lunes no atendemos</p>
+        </div>
+        <div class="contact__block">
+          <h3>Redes</h3>
+          <p><a class="link" id="igLinkContact" href="#" target="_blank" rel="noopener">Instagram <i class="bi bi-instagram"></i></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Le Frutte Bar — Menú digital.</p>
+      <p class="muted">creado por Focus Advisers Sistems©</p>
+    </div>
+  </footer>
+
+  <!-- Sticky CTA (móvil) -->
+  <a href="#" id="stickyCart" class="sticky-cta" aria-label="Abrir carrito">
+    <i class="bi bi-cart-fill"></i> • <strong><span id="cartCountSticky">0</span></strong>
+  </a>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Offcanvas Carrito -->
+  <div id="cartOverlay" class="overlay" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <header class="cart__header">
+      <h2 id="cartTitle">Tu carrito</h2>
+      <button class="cart__close" id="closeCartBtn" aria-label="Cerrar carrito">×</button>
+    </header>
+    <div id="cartItems" class="cart__items" aria-live="polite"></div>
+    <footer class="cart__footer">
+      <div class="cart__summary">
+        <div class="row"><span>Subtotal</span><strong id="subtotalTxt">₲ 0</strong></div>
+        <div class="row"><span>Delivery</span><strong id="deliveryTxt">A confirmar</strong></div>
+        <div class="row total"><span>Total</span><strong id="totalTxt">₲ 0</strong></div>
+      </div>
+      <div class="cart__actions">
+        <button id="goCheckout" class="btn btn--primary">
+          <i class="bi bi-bag-check-fill"></i> Ir al checkout
+        </button>
+      </div>
+    </footer>
+  </aside>
+
+  <!-- Checkout (modal) -->
+  <div id="checkoutOverlay" class="overlay" aria-hidden="true"></div>
+  <section id="checkoutModal" class="checkout" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <header class="checkout__header">
+      <h2 id="checkoutTitle">Finalizar pedido</h2>
+      <button class="checkout__close" id="closeCheckoutBtn" aria-label="Cerrar checkout">×</button>
+    </header>
+
+    <div class="checkout__body">
+      <form id="checkoutForm" class="form" novalidate>
+        <div class="form__row">
+          <div class="form__field">
+            <label for="clientName">Tu nombre*</label>
+            <input type="text" id="clientName" required placeholder="Ej: Ana" />
+            <small class="error" data-for="clientName"></small>
+          </div>
+          <div class="form__field">
+            <label for="clientPhone">Teléfono (opcional)</label>
+            <input type="tel" id="clientPhone" placeholder="Ej: 0981 000 000" />
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="form__field">
+            <label for="orderType">Modalidad*</label>
+            <select id="orderType" required>
+              <option value="Retiro">Retiro en local</option>
+              <option value="Delivery">Delivery</option>
+            </select>
+            <small class="error" data-for="orderType"></small>
+          </div>
+          <div class="form__field" id="addressField" hidden>
+            <label for="clientAddress">Dirección (si es Delivery)*</label>
+            <input type="text" id="clientAddress" placeholder="Calle, número, barrio" />
+            <small class="error" data-for="clientAddress"></small>
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="form__field">
+            <label for="paymentMethod">Pago*</label>
+            <select id="paymentMethod" required>
+              <option value="Efectivo">Efectivo</option>
+              <option value="Transferencia">Transferencia</option>
+              <option value="Tarjeta">Tarjeta</option>
+            </select>
+            <small class="error" data-for="paymentMethod"></small>
+          </div>
+          <div class="form__field">
+            <label for="notes">Notas (opcional)</label>
+            <input type="text" id="notes" placeholder="Ej: sin miel / extra granola..." />
+          </div>
+        </div>
+
+        <div class="checkout__summary">
+          <h3>Resumen</h3>
+          <div id="checkoutItems"></div>
+          <div class="checkout__totals">
+            <div class="row"><span>Subtotal</span><strong id="ckSubtotal">₲ 0</strong></div>
+            <div class="row"><span>Delivery</span><strong id="ckDelivery">A confirmar</strong></div>
+            <div class="row total"><span>Total</span><strong id="ckTotal">₲ 0</strong></div>
+          </div>
+        </div>
+
+        <div class="checkout__actions">
+          <button type="button" id="sendWhatsApp" class="btn btn--primary">
+            Enviar pedido <i class="bi bi-whatsapp"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== Modal Variantes (tamaños ml) ===== -->
+  <div id="variantOverlay" class="overlay" aria-hidden="true"></div>
+
+  <section id="variantModal" class="variant" role="dialog" aria-modal="true" aria-labelledby="variantTitle" aria-hidden="true">
+    <header class="variant__header">
+      <h2 id="variantTitle">Elegir tamaño</h2>
+      <button class="variant__close" id="closeVariantBtn" aria-label="Cerrar">×</button>
+    </header>
+    <div class="variant__body">
+      <p id="variantDesc" class="muted" style="margin-top:0"></p>
+      <div id="variantList" class="variant__list"></div>
+      <div class="variant__footer">
+        <small class="muted" id="variantHint">Seleccioná uno o varios tamaños (opcional).</small>
+        <button id="addVariantToCart" class="btn btn--primary" disabled>
+          <i class="bi bi-plus-circle-fill"></i> Añadir al carrito
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
